@@ -1,0 +1,30 @@
+{
+  "agent_name": "Lead Scorer Agent",
+  "agent_id": "697217501d92f5e2dd22d96f",
+  "test_message": "Customer message: 'Hi! I need to see the downtown condo TODAY. Can we schedule a tour at 3pm? My budget is $500k and I'm ready to make an offer if it meets my needs.'",
+  "expected_purpose": "lead_scoring",
+  "timestamp": "2026-01-22T12:31:48.157531",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "intent_classification": "HOT",
+      "urgency_score": 98,
+      "is_sla_critical": true,
+      "detected_signals": [
+        "request for showing",
+        "explicit timeline (TODAY)",
+        "stated budget",
+        "ready to make an offer"
+      ],
+      "reasoning": "The customer requests a same-day showing, provides a defined budget, and expresses readiness to make an offer if their needs are met. These are clear signals of high urgency and intent.",
+      "recommended_response_time": "immediate"
+    },
+    "metadata": {
+      "agent_name": "Lead Scorer Agent",
+      "timestamp": "2024-06-11T17:38:13Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"intent_classification\": \"HOT\",\n    \"urgency_score\": 98,\n    \"is_sla_critical\": true,\n    \"detected_signals\": [\n      \"request for showing\",\n      \"explicit timeline (TODAY)\",\n      \"stated budget\",\n      \"ready to make an offer\"\n    ],\n    \"reasoning\": \"The customer requests a same-day showing, provides a defined budget, and expresses readiness to make an offer if their needs are met. These are clear signals of high urgency and intent.\",\n    \"recommended_response_time\": \"immediate\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Lead Scorer Agent\",\n    \"timestamp\": \"2024-06-11T17:38:13Z\"\n  }\n}"
+}

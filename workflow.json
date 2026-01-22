@@ -1,0 +1,314 @@
+{
+  "project_name": "Omnichannel Agentic Inbox for Real Estate",
+  "description": "AI-powered omnichannel inbox that processes real estate conversations across multiple channels, scores leads, detects spam, generates summaries, and automates follow-ups",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Inbox Load/Thread Open",
+        "nodeCategory": "input",
+        "position": {"x": 100, "y": 300}
+      },
+      {
+        "id": "inbox_orchestrator",
+        "type": "Agent",
+        "label": "Inbox Orchestrator",
+        "nodeCategory": "agent",
+        "agent_id": "697217aad6d0dcaec111b33a",
+        "agent_type": "Manager",
+        "position": {"x": 350, "y": 300}
+      },
+      {
+        "id": "lead_scorer",
+        "type": "Agent",
+        "label": "Lead Scorer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "697217501d92f5e2dd22d96f",
+        "agent_type": "Sub-Agent",
+        "position": {"x": 600, "y": 150}
+      },
+      {
+        "id": "thread_summarizer",
+        "type": "Agent",
+        "label": "Thread Summarizer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "697217691d92f5e2dd22d97e",
+        "agent_type": "Sub-Agent",
+        "position": {"x": 600, "y": 300}
+      },
+      {
+        "id": "spam_filter",
+        "type": "Agent",
+        "label": "Spam Filter Agent",
+        "nodeCategory": "agent",
+        "agent_id": "697217811d92f5e2dd22d985",
+        "agent_type": "Sub-Agent",
+        "position": {"x": 600, "y": 450}
+      },
+      {
+        "id": "manager_output",
+        "type": "Output",
+        "label": "Unified Inbox Display",
+        "nodeCategory": "end",
+        "position": {"x": 850, "y": 300}
+      },
+      {
+        "id": "felix_call_input",
+        "type": "Input",
+        "label": "Missed Call Trigger",
+        "nodeCategory": "input",
+        "position": {"x": 100, "y": 600}
+      },
+      {
+        "id": "felix_call_agent",
+        "type": "Agent",
+        "label": "FELIX Call Agent",
+        "nodeCategory": "agent",
+        "agent_id": "697217cbd6d0dcaec111b373",
+        "agent_type": "Independent",
+        "position": {"x": 350, "y": 600}
+      },
+      {
+        "id": "felix_output",
+        "type": "Output",
+        "label": "Call Summary",
+        "nodeCategory": "end",
+        "position": {"x": 600, "y": 600}
+      },
+      {
+        "id": "followup_queue_input",
+        "type": "Input",
+        "label": "Daily Schedule",
+        "nodeCategory": "input",
+        "position": {"x": 100, "y": 750}
+      },
+      {
+        "id": "followup_queue_agent",
+        "type": "Agent",
+        "label": "Follow-up Queue Agent",
+        "nodeCategory": "agent",
+        "agent_id": "697217e7d6d0dcaec111b37a",
+        "agent_type": "Independent",
+        "position": {"x": 350, "y": 750}
+      },
+      {
+        "id": "followup_output",
+        "type": "Output",
+        "label": "Follow-up Recommendations",
+        "nodeCategory": "end",
+        "position": {"x": 600, "y": 750}
+      },
+      {
+        "id": "reply_assist_input",
+        "type": "Input",
+        "label": "AI Assist Button",
+        "nodeCategory": "input",
+        "position": {"x": 100, "y": 900}
+      },
+      {
+        "id": "reply_assistant_agent",
+        "type": "Agent",
+        "label": "Reply Assistant Agent",
+        "nodeCategory": "agent",
+        "agent_id": "697218061d92f5e2dd22da08",
+        "agent_type": "Independent",
+        "position": {"x": 350, "y": 900}
+      },
+      {
+        "id": "reply_output",
+        "type": "Output",
+        "label": "Draft Reply",
+        "nodeCategory": "end",
+        "position": {"x": 600, "y": 900}
+      },
+      {
+        "id": "task_extract_input",
+        "type": "Input",
+        "label": "Create Task Button",
+        "nodeCategory": "input",
+        "position": {"x": 100, "y": 1050}
+      },
+      {
+        "id": "task_extractor_agent",
+        "type": "Agent",
+        "label": "Task Extractor Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69721824d6d0dcaec111b39a",
+        "agent_type": "Independent",
+        "position": {"x": 350, "y": 1050}
+      },
+      {
+        "id": "task_output",
+        "type": "Output",
+        "label": "Task Created",
+        "nodeCategory": "end",
+        "position": {"x": 600, "y": 1050}
+      }
+    ],
+    "edges": [
+      {"source": "input_node", "target": "inbox_orchestrator"},
+      {"source": "inbox_orchestrator", "target": "lead_scorer"},
+      {"source": "inbox_orchestrator", "target": "thread_summarizer"},
+      {"source": "inbox_orchestrator", "target": "spam_filter"},
+      {"source": "lead_scorer", "target": "manager_output"},
+      {"source": "thread_summarizer", "target": "manager_output"},
+      {"source": "spam_filter", "target": "manager_output"},
+      {"source": "felix_call_input", "target": "felix_call_agent"},
+      {"source": "felix_call_agent", "target": "felix_output"},
+      {"source": "followup_queue_input", "target": "followup_queue_agent"},
+      {"source": "followup_queue_agent", "target": "followup_output"},
+      {"source": "reply_assist_input", "target": "reply_assistant_agent"},
+      {"source": "reply_assistant_agent", "target": "reply_output"},
+      {"source": "task_extract_input", "target": "task_extractor_agent"},
+      {"source": "task_extractor_agent", "target": "task_output"}
+    ]
+  },
+  "agents": [
+    {
+      "name": "Inbox Orchestrator",
+      "agent_id": "697217aad6d0dcaec111b33a",
+      "type": "Manager",
+      "description": "Coordinates sub-agents to process incoming threads, aggregate prioritization scores, summaries, and extracted facts for unified inbox display",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        {
+          "id": "697217501d92f5e2dd22d96f",
+          "name": "Lead Scorer Agent"
+        },
+        {
+          "id": "697217691d92f5e2dd22d97e",
+          "name": "Thread Summarizer Agent"
+        },
+        {
+          "id": "697217811d92f5e2dd22d985",
+          "name": "Spam Filter Agent"
+        }
+      ]
+    },
+    {
+      "name": "Lead Scorer Agent",
+      "agent_id": "697217501d92f5e2dd22d96f",
+      "type": "Sub-Agent",
+      "description": "Analyzes thread content to detect intent (hot/warm/cold), assigns urgency scores, identifies SLA-critical conversations",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "name": "Thread Summarizer Agent",
+      "agent_id": "697217691d92f5e2dd22d97e",
+      "type": "Sub-Agent",
+      "description": "Generates conversation summaries and extracts deal facts (budget, timeline, property address, offer details) with evidence links",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1
+    },
+    {
+      "name": "Spam Filter Agent",
+      "agent_id": "697217811d92f5e2dd22d985",
+      "type": "Sub-Agent",
+      "description": "Detects spam/scam patterns, assigns confidence scores, flags low-quality leads for filtering",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "name": "FELIX Call Agent",
+      "agent_id": "697217cbd6d0dcaec111b373",
+      "type": "Independent",
+      "description": "Answers missed inbound calls, qualifies leads via voice conversation, captures showing requests, generates transcripts and summaries",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "trigger": "Auto (on missed call)"
+    },
+    {
+      "name": "Follow-up Queue Agent",
+      "agent_id": "697217e7d6d0dcaec111b37a",
+      "type": "Independent",
+      "description": "Detects stalled conversations with no response after X days, generates follow-up recommendations and draft messages",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "trigger": "Scheduled: Daily",
+      "integrations": ["Slack"]
+    },
+    {
+      "name": "Reply Assistant Agent",
+      "agent_id": "697218061d92f5e2dd22da08",
+      "type": "Independent",
+      "description": "Suggests contextual replies, rewrites drafts (shorter/friendlier/confident), personalizes messages with contact and property details",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "trigger": "AI Assist on Compose"
+    },
+    {
+      "name": "Task Extractor Agent",
+      "agent_id": "69721824d6d0dcaec111b39a",
+      "type": "Independent",
+      "description": "Detects action intents from messages/transcripts, extracts tasks with due dates, creates reminders",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "trigger": "Create Task on Thread",
+      "integrations": ["Google Tasks"]
+    }
+  ],
+  "integrations": {
+    "slack": {
+      "agent": "Follow-up Queue Agent",
+      "actions": ["SLACK_SENDS_A_MESSAGE_TO_A_SLACK_CHANNEL"]
+    },
+    "googletasks": {
+      "agent": "Task Extractor Agent",
+      "actions": ["GOOGLETASKS_INSERT_TASK"]
+    }
+  },
+  "response_schemas": [
+    {
+      "agent": "Lead Scorer Agent",
+      "schema_file": "response_schemas/lead_scorer_agent_response.json"
+    },
+    {
+      "agent": "Thread Summarizer Agent",
+      "schema_file": "response_schemas/thread_summarizer_agent_response.json"
+    },
+    {
+      "agent": "Spam Filter Agent",
+      "schema_file": "response_schemas/spam_filter_agent_response.json"
+    },
+    {
+      "agent": "Inbox Orchestrator",
+      "schema_file": "response_schemas/inbox_orchestrator_response.json"
+    },
+    {
+      "agent": "FELIX Call Agent",
+      "schema_file": "response_schemas/felix_call_agent_response.json"
+    },
+    {
+      "agent": "Follow-up Queue Agent",
+      "schema_file": "response_schemas/follow_up_queue_agent_response.json"
+    },
+    {
+      "agent": "Reply Assistant Agent",
+      "schema_file": "response_schemas/reply_assistant_agent_response.json"
+    },
+    {
+      "agent": "Task Extractor Agent",
+      "schema_file": "response_schemas/task_extractor_agent_response.json"
+    }
+  ],
+  "created_at": "2026-01-22T00:00:00Z"
+}

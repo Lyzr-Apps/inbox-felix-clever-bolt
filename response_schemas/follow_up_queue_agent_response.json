@@ -1,0 +1,81 @@
+{
+  "agent_name": "Follow-up Queue Agent",
+  "agent_id": "697217e7d6d0dcaec111b37a",
+  "agent_purpose": "follow_up",
+  "description": "Identifies stalled conversations, calculates days since last contact, prioritizes follow-ups, suggests follow-up strategies, and generates draft messages with different approaches and tones",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "thread_id": "string",
+      "days_since_last_message": "number",
+      "requires_followup": "boolean",
+      "priority": "string",
+      "last_context": "string",
+      "follow_up_strategy": "string",
+      "draft_messages": [
+        {
+          "approach": "string",
+          "message": "string",
+          "tone": "string"
+        }
+      ],
+      "recommended_send_time": "string",
+      "notification_sent_to_slack": "boolean"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "thread_id": "sample_thread_123",
+      "days_since_last_message": 3,
+      "requires_followup": true,
+      "priority": "high",
+      "last_context": "Client inquired about available 3-bedroom homes, agent replied with a list but received no response.",
+      "follow_up_strategy": "value_add",
+      "draft_messages": [
+        {
+          "approach": "value_add",
+          "message": "Hi there! Just checking in to see if you had a chance to review the 3-bedroom home listings I sent earlier. I\u2019ve found a couple of new properties that just hit the market and may be a perfect fit for you. Would you like to see more details or schedule a viewing?",
+          "tone": "friendly"
+        }
+      ],
+      "recommended_send_time": "morning",
+      "notification_sent_to_slack": false
+    },
+    "metadata": {
+      "agent_name": "Follow-up Queue Agent",
+      "timestamp": "2024-06-10T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-22T12:33:27.548885",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "thread_id": "sample_thread_123",
+      "days_since_last_message": 3,
+      "requires_followup": true,
+      "priority": "high",
+      "last_context": "Client inquired about available 3-bedroom homes, agent replied with a list but received no response.",
+      "follow_up_strategy": "value_add",
+      "draft_messages": [
+        {
+          "approach": "value_add",
+          "message": "Hi there! Just checking in to see if you had a chance to review the 3-bedroom home listings I sent earlier. I\u2019ve found a couple of new properties that just hit the market and may be a perfect fit for you. Would you like to see more details or schedule a viewing?",
+          "tone": "friendly"
+        }
+      ],
+      "recommended_send_time": "morning",
+      "notification_sent_to_slack": false
+    },
+    "metadata": {
+      "agent_name": "Follow-up Queue Agent",
+      "timestamp": "2024-06-10T12:00:00Z"
+    }
+  }
+}

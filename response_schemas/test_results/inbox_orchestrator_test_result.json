@@ -1,0 +1,54 @@
+{
+  "agent_name": "Inbox Orchestrator",
+  "agent_id": "697217aad6d0dcaec111b33a",
+  "test_message": "Process inbox with 3 threads: 1) SMS from John about scheduling a tour today, 2) Email from Sarah asking about property pricing, 3) Social message 'Great deals!' from unknown sender",
+  "expected_purpose": "manager",
+  "timestamp": "2026-01-22T12:36:26.149223",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "total_emails": 3,
+      "classified_emails": [
+        {
+          "email_id": "1",
+          "subject": "SMS from John about scheduling a tour today",
+          "sender": "John",
+          "category": "Work",
+          "priority": "High",
+          "draft_response": "Hi John, thank you for reaching out. I\u2019m available to schedule a tour today. Please let me know your preferred time, and I\u2019ll confirm the details."
+        },
+        {
+          "email_id": "2",
+          "subject": "Email from Sarah asking about property pricing",
+          "sender": "Sarah",
+          "category": "Work",
+          "priority": "High",
+          "draft_response": "Hello Sarah, I appreciate your interest. I\u2019d be happy to provide you with the latest property pricing information. Could you please specify which property you\u2019re interested in so I can share the relevant details?"
+        },
+        {
+          "email_id": "3",
+          "subject": "Social message 'Great deals!' from unknown sender",
+          "sender": "unknown sender",
+          "category": "Promotional",
+          "priority": "Low",
+          "draft_response": null
+        }
+      ],
+      "summary": {
+        "high_priority_count": 2,
+        "categories_breakdown": {
+          "Work": 2,
+          "Personal": 0,
+          "Promotional": 1
+        }
+      }
+    },
+    "metadata": {
+      "agent_name": "Inbox Orchestrator",
+      "timestamp": "2024-06-14T19:15:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"total_emails\": 3,\n    \"classified_emails\": [\n      {\n        \"email_id\": \"1\",\n        \"subject\": \"SMS from John about scheduling a tour today\",\n        \"sender\": \"John\",\n        \"category\": \"Work\",\n        \"priority\": \"High\",\n        \"draft_response\": \"Hi John, thank you for reaching out. I\u2019m available to schedule a tour today. Please let me know your preferred time, and I\u2019ll confirm the details.\"\n      },\n      {\n        \"email_id\": \"2\",\n        \"subject\": \"Email from Sarah asking about property pricing\",\n        \"sender\": \"Sarah\",\n        \"category\": \"Work\",\n        \"priority\": \"High\",\n        \"draft_response\": \"Hello Sarah, I appreciate your interest. I\u2019d be happy to provide you with the latest property pricing information. Could you please specify which property you\u2019re interested in so I can share the relevant details?\"\n      },\n      {\n        \"email_id\": \"3\",\n        \"subject\": \"Social message 'Great deals!' from unknown sender\",\n        \"sender\": \"unknown sender\",\n        \"category\": \"Promotional\",\n        \"priority\": \"Low\",\n        \"draft_response\": null\n      }\n    ],\n    \"summary\": {\n      \"high_priority_count\": 2,\n      \"categories_breakdown\": {\n        \"Work\": 2,\n        \"Personal\": 0,\n        \"Promotional\": 1\n      }\n    }\n  },\n  \"metadata\": {\n    \"agent_name\": \"Inbox Orchestrator\",\n    \"timestamp\": \"2024-06-14T19:15:00Z\"\n  }\n}"
+}

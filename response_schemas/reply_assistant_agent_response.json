@@ -1,0 +1,113 @@
+{
+  "agent_name": "Reply Assistant Agent",
+  "agent_id": "697218061d92f5e2dd22da08",
+  "agent_purpose": "reply_assistance",
+  "description": "Rewrites messages to be more friendly, professional, or contextually appropriate with multiple style options, rationales, personalization, tone analysis, and style recommendations",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "original_draft": "null",
+      "suggested_replies": [
+        {
+          "style": "string",
+          "message": "string",
+          "rationale": "string"
+        }
+      ],
+      "personalization_applied": {
+        "contact_name": "null",
+        "property_reference": "null",
+        "context_details": [
+          "any"
+        ]
+      },
+      "tone_analysis": "string",
+      "recommended_style": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "original_draft": null,
+      "suggested_replies": [
+        {
+          "style": "shorter",
+          "message": "Hello, thanks for reaching out! How can I assist you today?",
+          "rationale": "Direct and efficient for a busy professional context, inviting the client to provide more details."
+        },
+        {
+          "style": "friendlier",
+          "message": "Hi there! Thanks for getting in touch. I\u2019m here to help with any questions you might have\u2014just let me know what you need.",
+          "rationale": "Warm, personable greeting helps build rapport and makes the client feel welcome."
+        },
+        {
+          "style": "confident",
+          "message": "Hello, thank you for your message. I\u2019m ready to assist you with your real estate needs. Please share more details so I can provide the best support.",
+          "rationale": "Asserts expertise and readiness to help, instilling confidence in the agent\u2019s abilities."
+        },
+        {
+          "style": "professional",
+          "message": "Good day, thank you for contacting me. Please let me know how I may assist you with your real estate inquiries.",
+          "rationale": "Polished, formal tone sets a professional expectation from the start of the conversation."
+        }
+      ],
+      "personalization_applied": {
+        "contact_name": null,
+        "property_reference": null,
+        "context_details": []
+      },
+      "tone_analysis": "neutral, generic opening",
+      "recommended_style": "friendlier"
+    },
+    "metadata": {
+      "agent_name": "Reply Assistant Agent",
+      "timestamp": "2024-06-14T18:33:29Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-22T12:33:32.975910",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "original_draft": null,
+      "suggested_replies": [
+        {
+          "style": "shorter",
+          "message": "Hello, thanks for reaching out! How can I assist you today?",
+          "rationale": "Direct and efficient for a busy professional context, inviting the client to provide more details."
+        },
+        {
+          "style": "friendlier",
+          "message": "Hi there! Thanks for getting in touch. I\u2019m here to help with any questions you might have\u2014just let me know what you need.",
+          "rationale": "Warm, personable greeting helps build rapport and makes the client feel welcome."
+        },
+        {
+          "style": "confident",
+          "message": "Hello, thank you for your message. I\u2019m ready to assist you with your real estate needs. Please share more details so I can provide the best support.",
+          "rationale": "Asserts expertise and readiness to help, instilling confidence in the agent\u2019s abilities."
+        },
+        {
+          "style": "professional",
+          "message": "Good day, thank you for contacting me. Please let me know how I may assist you with your real estate inquiries.",
+          "rationale": "Polished, formal tone sets a professional expectation from the start of the conversation."
+        }
+      ],
+      "personalization_applied": {
+        "contact_name": null,
+        "property_reference": null,
+        "context_details": []
+      },
+      "tone_analysis": "neutral, generic opening",
+      "recommended_style": "friendlier"
+    },
+    "metadata": {
+      "agent_name": "Reply Assistant Agent",
+      "timestamp": "2024-06-14T18:33:29Z"
+    }
+  }
+}

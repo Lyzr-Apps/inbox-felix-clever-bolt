@@ -1,0 +1,117 @@
+{
+  "agent_name": "Task Extractor Agent",
+  "agent_id": "69721824d6d0dcaec111b39a",
+  "agent_purpose": "task_extraction",
+  "description": "Extracts actionable tasks from message threads with task details (title, description, category, priority, due date/time), assigns tasks, counts urgent tasks, and generates reminder notes",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "detected_tasks": [
+        {
+          "task_id": "string",
+          "title": "string",
+          "description": "string",
+          "category": "string",
+          "priority": "string",
+          "due_date": "string",
+          "due_time": "string",
+          "assigned_to": "string",
+          "context": "string"
+        }
+      ],
+      "total_tasks_extracted": "number",
+      "tasks_created_in_google": "number",
+      "urgent_tasks_count": "number",
+      "reminder_notes": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "detected_tasks": [
+        {
+          "task_id": "task-001",
+          "title": "Schedule property showing",
+          "description": "Arrange a property showing for the client at 123 Main St. Confirm a date and time that works for both the client and the seller.",
+          "category": "showings",
+          "priority": "high",
+          "due_date": "2024-06-18",
+          "due_time": "15:00",
+          "assigned_to": "agent",
+          "context": "Client requested to see the property during today's call."
+        },
+        {
+          "task_id": "task-002",
+          "title": "Send pre-approval letter to agent",
+          "description": "Forward the mortgage pre-approval letter to the agent before the scheduled showing.",
+          "category": "documents",
+          "priority": "medium",
+          "due_date": "2024-06-18",
+          "due_time": null,
+          "assigned_to": "client",
+          "context": "Agent cannot confirm showing without proof of funds; client agreed to send the document."
+        }
+      ],
+      "total_tasks_extracted": 2,
+      "tasks_created_in_google": 0,
+      "urgent_tasks_count": 1,
+      "reminder_notes": [
+        "Confirm showing appointment ASAP; client is eager to move quickly.",
+        "Follow up with client if pre-approval is not received before 3 PM on the due date."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Task Extractor Agent",
+      "timestamp": "2024-06-14T16:40:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-22T12:33:38.758626",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "detected_tasks": [
+        {
+          "task_id": "task-001",
+          "title": "Schedule property showing",
+          "description": "Arrange a property showing for the client at 123 Main St. Confirm a date and time that works for both the client and the seller.",
+          "category": "showings",
+          "priority": "high",
+          "due_date": "2024-06-18",
+          "due_time": "15:00",
+          "assigned_to": "agent",
+          "context": "Client requested to see the property during today's call."
+        },
+        {
+          "task_id": "task-002",
+          "title": "Send pre-approval letter to agent",
+          "description": "Forward the mortgage pre-approval letter to the agent before the scheduled showing.",
+          "category": "documents",
+          "priority": "medium",
+          "due_date": "2024-06-18",
+          "due_time": null,
+          "assigned_to": "client",
+          "context": "Agent cannot confirm showing without proof of funds; client agreed to send the document."
+        }
+      ],
+      "total_tasks_extracted": 2,
+      "tasks_created_in_google": 0,
+      "urgent_tasks_count": 1,
+      "reminder_notes": [
+        "Confirm showing appointment ASAP; client is eager to move quickly.",
+        "Follow up with client if pre-approval is not received before 3 PM on the due date."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Task Extractor Agent",
+      "timestamp": "2024-06-14T16:40:00Z"
+    }
+  }
+}

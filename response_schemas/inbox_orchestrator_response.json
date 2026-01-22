@@ -1,0 +1,126 @@
+{
+  "agent_name": "Inbox Orchestrator",
+  "agent_id": "697217aad6d0dcaec111b33a",
+  "agent_purpose": "manager",
+  "description": "Aggregates sub-agent results into unified inbox entry with priority scores and categorization",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "total_emails": "number",
+      "classified_emails": [
+        {
+          "email_id": "string",
+          "subject": "string",
+          "sender": "string",
+          "category": "string",
+          "priority": "string",
+          "draft_response": "string"
+        }
+      ],
+      "summary": {
+        "high_priority_count": "number",
+        "categories_breakdown": {
+          "Work": "number",
+          "Personal": "number",
+          "Promotional": "number"
+        }
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "total_emails": 3,
+      "classified_emails": [
+        {
+          "email_id": "1",
+          "subject": "SMS from John about scheduling a tour today",
+          "sender": "John",
+          "category": "Work",
+          "priority": "High",
+          "draft_response": "Hi John, thank you for reaching out. I\u2019m available to schedule a tour today. Please let me know your preferred time, and I\u2019ll confirm the details."
+        },
+        {
+          "email_id": "2",
+          "subject": "Email from Sarah asking about property pricing",
+          "sender": "Sarah",
+          "category": "Work",
+          "priority": "High",
+          "draft_response": "Hello Sarah, I appreciate your interest. I\u2019d be happy to provide you with the latest property pricing information. Could you please specify which property you\u2019re interested in so I can share the relevant details?"
+        },
+        {
+          "email_id": "3",
+          "subject": "Social message 'Great deals!' from unknown sender",
+          "sender": "unknown sender",
+          "category": "Promotional",
+          "priority": "Low",
+          "draft_response": null
+        }
+      ],
+      "summary": {
+        "high_priority_count": 2,
+        "categories_breakdown": {
+          "Work": 2,
+          "Personal": 0,
+          "Promotional": 1
+        }
+      }
+    },
+    "metadata": {
+      "agent_name": "Inbox Orchestrator",
+      "timestamp": "2024-06-14T19:15:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-22T12:36:26.152025",
+  "test_message_used": "Process this request and coordinate sub-agents",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "total_emails": 3,
+      "classified_emails": [
+        {
+          "email_id": "1",
+          "subject": "SMS from John about scheduling a tour today",
+          "sender": "John",
+          "category": "Work",
+          "priority": "High",
+          "draft_response": "Hi John, thank you for reaching out. I\u2019m available to schedule a tour today. Please let me know your preferred time, and I\u2019ll confirm the details."
+        },
+        {
+          "email_id": "2",
+          "subject": "Email from Sarah asking about property pricing",
+          "sender": "Sarah",
+          "category": "Work",
+          "priority": "High",
+          "draft_response": "Hello Sarah, I appreciate your interest. I\u2019d be happy to provide you with the latest property pricing information. Could you please specify which property you\u2019re interested in so I can share the relevant details?"
+        },
+        {
+          "email_id": "3",
+          "subject": "Social message 'Great deals!' from unknown sender",
+          "sender": "unknown sender",
+          "category": "Promotional",
+          "priority": "Low",
+          "draft_response": null
+        }
+      ],
+      "summary": {
+        "high_priority_count": 2,
+        "categories_breakdown": {
+          "Work": 2,
+          "Personal": 0,
+          "Promotional": 1
+        }
+      }
+    },
+    "metadata": {
+      "agent_name": "Inbox Orchestrator",
+      "timestamp": "2024-06-14T19:15:00Z"
+    }
+  },
+  "test_passed": true
+}

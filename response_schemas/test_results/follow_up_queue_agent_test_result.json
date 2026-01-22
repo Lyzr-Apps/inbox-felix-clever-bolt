@@ -1,0 +1,44 @@
+{
+  "agent_name": "Follow-up Queue Agent",
+  "agent_id": "697217e7d6d0dcaec111b37a",
+  "test_message": "Stalled conversation: Last contact 5 days ago. Customer asked about property availability, agent responded with details, no reply since. Customer name: Mike Johnson, Property: 456 Maple Drive",
+  "expected_purpose": "follow_up",
+  "timestamp": "2026-01-22T12:32:12.633440",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "thread_id": "thread_mikejohnson_456maple_20240607",
+      "days_since_last_message": 5,
+      "requires_followup": true,
+      "priority": "medium",
+      "last_context": "Customer Mike Johnson asked about the availability of 456 Maple Drive. Agent provided property details. No reply from customer in 5 days.",
+      "follow_up_strategy": "check_in",
+      "draft_messages": [
+        {
+          "approach": "gentle_nudge",
+          "message": "Hi Mike, just checking in to see if you had any more questions about 456 Maple Drive or if you'd like to schedule a tour. Let me know how I can help!",
+          "tone": "friendly"
+        },
+        {
+          "approach": "value_add",
+          "message": "Hi Mike, I wanted to follow up and see if you need any additional details about 456 Maple Drive. If you're interested, I can also share similar listings in the area that might match your criteria.",
+          "tone": "professional"
+        },
+        {
+          "approach": "new_listing",
+          "message": "Hi Mike, just following up on your interest in 456 Maple Drive. I also have a couple of new listings nearby that I think you may like. Would you like more info?",
+          "tone": "friendly"
+        }
+      ],
+      "recommended_send_time": "morning",
+      "notification_sent_to_slack": false
+    },
+    "metadata": {
+      "agent_name": "Follow-up Queue Agent",
+      "timestamp": "2024-06-07T12:00:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"thread_id\": \"thread_mikejohnson_456maple_20240607\",\n    \"days_since_last_message\": 5,\n    \"requires_followup\": true,\n    \"priority\": \"medium\",\n    \"last_context\": \"Customer Mike Johnson asked about the availability of 456 Maple Drive. Agent provided property details. No reply from customer in 5 days.\",\n    \"follow_up_strategy\": \"check_in\",\n    \"draft_messages\": [\n      {\n        \"approach\": \"gentle_nudge\",\n        \"message\": \"Hi Mike, just checking in to see if you had any more questions about 456 Maple Drive or if you'd like to schedule a tour. Let me know how I can help!\",\n        \"tone\": \"friendly\"\n      },\n      {\n        \"approach\": \"value_add\",\n        \"message\": \"Hi Mike, I wanted to follow up and see if you need any additional details about 456 Maple Drive. If you're interested, I can also share similar listings in the area that might match your criteria.\",\n        \"tone\": \"professional\"\n      },\n      {\n        \"approach\": \"new_listing\",\n        \"message\": \"Hi Mike, just following up on your interest in 456 Maple Drive. I also have a couple of new listings nearby that I think you may like. Would you like more info?\",\n        \"tone\": \"friendly\"\n      }\n    ],\n    \"recommended_send_time\": \"morning\",\n    \"notification_sent_to_slack\": false\n  },\n  \"metadata\": {\n    \"agent_name\": \"Follow-up Queue Agent\",\n    \"timestamp\": \"2024-06-07T12:00:00Z\"\n  }\n}"
+}

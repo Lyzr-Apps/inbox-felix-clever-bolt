@@ -1,0 +1,108 @@
+{
+  "agent_name": "FELIX Call Agent",
+  "agent_id": "697217cbd6d0dcaec111b373",
+  "agent_purpose": "call_handling",
+  "description": "Processes incoming call transcripts, extracts caller information, property interests, showing requests, lead qualification data, and determines follow-up actions",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "call_id": "string",
+      "caller_info": {
+        "name": "string",
+        "phone": "string",
+        "email": "string"
+      },
+      "property_interest": {
+        "address": "string",
+        "listing_id": "string"
+      },
+      "showing_request": {
+        "requested": "boolean",
+        "preferred_date": "string",
+        "preferred_time": "string",
+        "flexibility": "string"
+      },
+      "lead_qualification": {
+        "is_pre_approved": "boolean",
+        "timeline": "string",
+        "urgency_level": "string"
+      },
+      "call_summary": "string",
+      "transcript": "string",
+      "follow_up_action": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "call_id": "sample-call-001",
+      "caller_info": {
+        "name": "Jane Smith",
+        "phone": "555-123-4567",
+        "email": "janesmith@email.com"
+      },
+      "property_interest": {
+        "address": "123 Elm Street, Springfield",
+        "listing_id": "MLS789123"
+      },
+      "showing_request": {
+        "requested": true,
+        "preferred_date": "2024-06-18",
+        "preferred_time": "2:00 PM",
+        "flexibility": "flexible"
+      },
+      "lead_qualification": {
+        "is_pre_approved": true,
+        "timeline": "looking to move within 1-2 months",
+        "urgency_level": "medium"
+      },
+      "call_summary": "Jane Smith called to request a showing for 123 Elm Street. She is pre-approved for a mortgage and is looking to move within the next couple of months. She is flexible with the showing time and prefers an appointment in the afternoon.",
+      "transcript": "Caller: Hi, this is Jane Smith. I saw the listing for 123 Elm Street and wanted to schedule a showing. Agent: Absolutely! Do you have a preferred date and time? Caller: Sometime this week; I'm flexible, but afternoons are best. Also, I'm pre-approved and hoping to move in the next month or two. Agent: Great, I'll schedule you for 2:00 PM on June 18th and confirm by email. Caller: Perfect, thank you!",
+      "follow_up_action": "schedule_showing"
+    },
+    "metadata": {
+      "agent_name": "FELIX Call Agent",
+      "timestamp": "2024-06-12T14:30:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-22T12:33:21.000022",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "call_id": "sample-call-001",
+      "caller_info": {
+        "name": "Jane Smith",
+        "phone": "555-123-4567",
+        "email": "janesmith@email.com"
+      },
+      "property_interest": {
+        "address": "123 Elm Street, Springfield",
+        "listing_id": "MLS789123"
+      },
+      "showing_request": {
+        "requested": true,
+        "preferred_date": "2024-06-18",
+        "preferred_time": "2:00 PM",
+        "flexibility": "flexible"
+      },
+      "lead_qualification": {
+        "is_pre_approved": true,
+        "timeline": "looking to move within 1-2 months",
+        "urgency_level": "medium"
+      },
+      "call_summary": "Jane Smith called to request a showing for 123 Elm Street. She is pre-approved for a mortgage and is looking to move within the next couple of months. She is flexible with the showing time and prefers an appointment in the afternoon.",
+      "transcript": "Caller: Hi, this is Jane Smith. I saw the listing for 123 Elm Street and wanted to schedule a showing. Agent: Absolutely! Do you have a preferred date and time? Caller: Sometime this week; I'm flexible, but afternoons are best. Also, I'm pre-approved and hoping to move in the next month or two. Agent: Great, I'll schedule you for 2:00 PM on June 18th and confirm by email. Caller: Perfect, thank you!",
+      "follow_up_action": "schedule_showing"
+    },
+    "metadata": {
+      "agent_name": "FELIX Call Agent",
+      "timestamp": "2024-06-12T14:30:00Z"
+    }
+  }
+}

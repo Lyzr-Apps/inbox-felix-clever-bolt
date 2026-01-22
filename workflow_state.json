@@ -1,0 +1,75 @@
+{
+  "project_name": "Omnichannel Agentic Inbox for Real Estate",
+  "workflow_created": true,
+  "agents": [
+    {
+      "name": "Lead Scorer Agent",
+      "agent_id": "697217501d92f5e2dd22d96f",
+      "type": "Sub-Agent",
+      "status": "created",
+      "response_schema": "response_schemas/lead_scorer_agent_response.json"
+    },
+    {
+      "name": "Thread Summarizer Agent",
+      "agent_id": "697217691d92f5e2dd22d97e",
+      "type": "Sub-Agent",
+      "status": "created",
+      "response_schema": "response_schemas/thread_summarizer_agent_response.json"
+    },
+    {
+      "name": "Spam Filter Agent",
+      "agent_id": "697217811d92f5e2dd22d985",
+      "type": "Sub-Agent",
+      "status": "created",
+      "response_schema": "response_schemas/spam_filter_agent_response.json"
+    },
+    {
+      "name": "Inbox Orchestrator",
+      "agent_id": "697217aad6d0dcaec111b33a",
+      "type": "Manager",
+      "status": "created",
+      "managed_agents": [
+        "697217501d92f5e2dd22d96f",
+        "697217691d92f5e2dd22d97e",
+        "697217811d92f5e2dd22d985"
+      ],
+      "response_schema": "response_schemas/inbox_orchestrator_response.json"
+    },
+    {
+      "name": "FELIX Call Agent",
+      "agent_id": "697217cbd6d0dcaec111b373",
+      "type": "Independent",
+      "status": "created",
+      "response_schema": "response_schemas/felix_call_agent_response.json"
+    },
+    {
+      "name": "Follow-up Queue Agent",
+      "agent_id": "697217e7d6d0dcaec111b37a",
+      "type": "Independent",
+      "status": "created",
+      "integrations": ["Slack"],
+      "response_schema": "response_schemas/follow_up_queue_agent_response.json"
+    },
+    {
+      "name": "Reply Assistant Agent",
+      "agent_id": "697218061d92f5e2dd22da08",
+      "type": "Independent",
+      "status": "created",
+      "response_schema": "response_schemas/reply_assistant_agent_response.json"
+    },
+    {
+      "name": "Task Extractor Agent",
+      "agent_id": "69721824d6d0dcaec111b39a",
+      "type": "Independent",
+      "status": "created",
+      "integrations": ["Google Tasks"],
+      "response_schema": "response_schemas/task_extractor_agent_response.json"
+    }
+  ],
+  "total_agents": 8,
+  "manager_agents": 1,
+  "sub_agents": 3,
+  "independent_agents": 4,
+  "integrations_configured": ["Slack", "Google Tasks"],
+  "timestamp": "2026-01-22T00:00:00Z"
+}

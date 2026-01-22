@@ -1,0 +1,60 @@
+{
+  "agent_name": "Lead Scorer Agent",
+  "agent_id": "697217501d92f5e2dd22d96f",
+  "agent_purpose": "lead_scoring",
+  "description": "Analyzes customer messages to classify lead intent (HOT/WARM/COLD), calculate urgency scores, detect buying signals, and determine if SLA-critical response time is needed",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "intent_classification": "string",
+      "urgency_score": "number",
+      "is_sla_critical": "boolean",
+      "detected_signals": [
+        "string"
+      ],
+      "reasoning": "string",
+      "recommended_response_time": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "intent_classification": "COLD",
+      "urgency_score": 10,
+      "is_sla_critical": false,
+      "detected_signals": [
+        "general inquiry"
+      ],
+      "reasoning": "The message is a generic request for a sample response with no indication of buying or selling, timeline, or explicit real estate interest.",
+      "recommended_response_time": "low_priority"
+    },
+    "metadata": {
+      "agent_name": "Lead Scorer Agent",
+      "timestamp": "2024-07-09T17:15:45Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-22T12:33:08.690932",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "intent_classification": "COLD",
+      "urgency_score": 10,
+      "is_sla_critical": false,
+      "detected_signals": [
+        "general inquiry"
+      ],
+      "reasoning": "The message is a generic request for a sample response with no indication of buying or selling, timeline, or explicit real estate interest.",
+      "recommended_response_time": "low_priority"
+    },
+    "metadata": {
+      "agent_name": "Lead Scorer Agent",
+      "timestamp": "2024-07-09T17:15:45Z"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "agent_name": "Task Extractor Agent",
+  "agent_id": "69721824d6d0dcaec111b39a",
+  "test_message": "Message thread: 'Please send me the HOA documents by Friday and schedule the inspection for next Tuesday morning. Also need the appraisal report before closing on March 15th.'",
+  "expected_purpose": "task_extraction",
+  "timestamp": "2026-01-22T12:32:30.664338",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "detected_tasks": [
+        {
+          "task_id": "task-001",
+          "title": "Send HOA documents to client",
+          "description": "Send all required HOA documents to the client as requested by Friday.",
+          "category": "documents",
+          "priority": "high",
+          "due_date": "2024-06-14",
+          "due_time": null,
+          "assigned_to": "agent",
+          "context": "Client requested the HOA documents be sent by this Friday."
+        },
+        {
+          "task_id": "task-002",
+          "title": "Schedule property inspection",
+          "description": "Arrange and confirm property inspection for next Tuesday morning.",
+          "category": "coordination",
+          "priority": "critical",
+          "due_date": "2024-06-18",
+          "due_time": "09:00",
+          "assigned_to": "agent",
+          "context": "Client needs the inspection scheduled for next Tuesday morning."
+        },
+        {
+          "task_id": "task-003",
+          "title": "Obtain appraisal report before closing",
+          "description": "Ensure the appraisal report is received before the closing date of March 15th.",
+          "category": "documents",
+          "priority": "critical",
+          "due_date": "2024-03-14",
+          "due_time": null,
+          "assigned_to": "agent",
+          "context": "Appraisal report is required before the closing date."
+        }
+      ],
+      "total_tasks_extracted": 3,
+      "tasks_created_in_google": 0,
+      "urgent_tasks_count": 2,
+      "reminder_notes": [
+        "Send HOA documents by Friday to avoid delays.",
+        "Inspection must be scheduled for next Tuesday morning.",
+        "Obtain the appraisal report before March 15th closing."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Task Extractor Agent",
+      "timestamp": "2024-06-12T10:00:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"detected_tasks\": [\n      {\n        \"task_id\": \"task-001\",\n        \"title\": \"Send HOA documents to client\",\n        \"description\": \"Send all required HOA documents to the client as requested by Friday.\",\n        \"category\": \"documents\",\n        \"priority\": \"high\",\n        \"due_date\": \"2024-06-14\",\n        \"due_time\": null,\n        \"assigned_to\": \"agent\",\n        \"context\": \"Client requested the HOA documents be sent by this Friday.\"\n      },\n      {\n        \"task_id\": \"task-002\",\n        \"title\": \"Schedule property inspection\",\n        \"description\": \"Arrange and confirm property inspection for next Tuesday morning.\",\n        \"category\": \"coordination\",\n        \"priority\": \"critical\",\n        \"due_date\": \"2024-06-18\",\n        \"due_time\": \"09:00\",\n        \"assigned_to\": \"agent\",\n        \"context\": \"Client needs the inspection scheduled for next Tuesday morning.\"\n      },\n      {\n        \"task_id\": \"task-003\",\n        \"title\": \"Obtain appraisal report before closing\",\n        \"description\": \"Ensure the appraisal report is received before the closing date of March 15th.\",\n        \"category\": \"documents\",\n        \"priority\": \"critical\",\n        \"due_date\": \"2024-03-14\",\n        \"due_time\": null,\n        \"assigned_to\": \"agent\",\n        \"context\": \"Appraisal report is required before the closing date.\"\n      }\n    ],\n    \"total_tasks_extracted\": 3,\n    \"tasks_created_in_google\": 0,\n    \"urgent_tasks_count\": 2,\n    \"reminder_notes\": [\n      \"Send HOA documents by Friday to avoid delays.\",\n      \"Inspection must be scheduled for next Tuesday morning.\",\n      \"Obtain the appraisal report before March 15th closing.\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Task Extractor Agent\",\n    \"timestamp\": \"2024-06-12T10:00:00Z\"\n  }\n}"
+}

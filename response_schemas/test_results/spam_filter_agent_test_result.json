@@ -1,0 +1,32 @@
+{
+  "agent_name": "Spam Filter Agent",
+  "agent_id": "697217811d92f5e2dd22d985",
+  "test_message": "Message: 'CONGRATULATIONS! You've won a FREE vacation! Click here now to claim your prize before it expires! Limited time offer!!!'",
+  "expected_purpose": "spam_detection",
+  "timestamp": "2026-01-22T12:31:55.276740",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "is_spam": true,
+      "is_scam": true,
+      "is_low_quality": true,
+      "confidence_score": 98,
+      "detected_patterns": [
+        "generic mass message",
+        "suspicious urgency",
+        "phishing attempt",
+        "unrelated content"
+      ],
+      "severity": "critical",
+      "reasoning": "The message contains generic congratulatory language, excessive urgency, an offer unrelated to real estate, and urges the recipient to click a link to claim a prize. These indicators match classic spam/scam patterns, particularly phishing.",
+      "recommended_action": "block"
+    },
+    "metadata": {
+      "agent_name": "Spam Filter Agent",
+      "timestamp": "2024-06-13T11:57:22Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"is_spam\": true,\n    \"is_scam\": true,\n    \"is_low_quality\": true,\n    \"confidence_score\": 98,\n    \"detected_patterns\": [\n      \"generic mass message\",\n      \"suspicious urgency\",\n      \"phishing attempt\",\n      \"unrelated content\"\n    ],\n    \"severity\": \"critical\",\n    \"reasoning\": \"The message contains generic congratulatory language, excessive urgency, an offer unrelated to real estate, and urges the recipient to click a link to claim a prize. These indicators match classic spam/scam patterns, particularly phishing.\",\n    \"recommended_action\": \"block\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Spam Filter Agent\",\n    \"timestamp\": \"2024-06-13T11:57:22Z\"\n  }\n}"
+}

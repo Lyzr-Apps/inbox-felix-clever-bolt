@@ -1,0 +1,43 @@
+{
+  "agent_name": "FELIX Call Agent",
+  "agent_id": "697217cbd6d0dcaec111b373",
+  "test_message": "Incoming call transcript: 'Hi, I saw the listing for the 3-bedroom house on Oak Avenue. I'd like to schedule a showing this weekend. I'm pre-approved for up to $600k. Can someone call me back at 555-0123?'",
+  "expected_purpose": "call_handling",
+  "timestamp": "2026-01-22T12:31:59.472221",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "call_id": "agent-test-user-incoming-001",
+      "caller_info": {
+        "name": null,
+        "phone": "555-0123",
+        "email": null
+      },
+      "property_interest": {
+        "address": "3-bedroom house on Oak Avenue",
+        "listing_id": null
+      },
+      "showing_request": {
+        "requested": true,
+        "preferred_date": "this weekend",
+        "preferred_time": null,
+        "flexibility": "flexible"
+      },
+      "lead_qualification": {
+        "is_pre_approved": true,
+        "timeline": null,
+        "urgency_level": "medium"
+      },
+      "call_summary": "Caller is interested in scheduling a showing for the 3-bedroom house on Oak Avenue this weekend. They are pre-approved for up to $600k and requested a call back at the provided phone number.",
+      "transcript": "Hi, I saw the listing for the 3-bedroom house on Oak Avenue. I'd like to schedule a showing this weekend. I'm pre-approved for up to $600k. Can someone call me back at 555-0123?",
+      "follow_up_action": "call_back"
+    },
+    "metadata": {
+      "agent_name": "FELIX Call Agent",
+      "timestamp": "2024-06-14T12:00:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"call_id\": \"agent-test-user-incoming-001\",\n    \"caller_info\": {\n      \"name\": null,\n      \"phone\": \"555-0123\",\n      \"email\": null\n    },\n    \"property_interest\": {\n      \"address\": \"3-bedroom house on Oak Avenue\",\n      \"listing_id\": null\n    },\n    \"showing_request\": {\n      \"requested\": true,\n      \"preferred_date\": \"this weekend\",\n      \"preferred_time\": null,\n      \"flexibility\": \"flexible\"\n    },\n    \"lead_qualification\": {\n      \"is_pre_approved\": true,\n      \"timeline\": null,\n      \"urgency_level\": \"medium\"\n    },\n    \"call_summary\": \"Caller is interested in scheduling a showing for the 3-bedroom house on Oak Avenue this weekend. They are pre-approved for up to $600k and requested a call back at the provided phone number.\",\n    \"transcript\": \"Hi, I saw the listing for the 3-bedroom house on Oak Avenue. I'd like to schedule a showing this weekend. I'm pre-approved for up to $600k. Can someone call me back at 555-0123?\",\n    \"follow_up_action\": \"call_back\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"FELIX Call Agent\",\n    \"timestamp\": \"2024-06-14T12:00:00Z\"\n  }\n}"
+}
